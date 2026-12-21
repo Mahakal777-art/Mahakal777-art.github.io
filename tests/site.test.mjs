@@ -110,6 +110,7 @@ test("job application tracker is linked, private, and included in offline assets
   const root = fileURLToPath(new URL("../public/", import.meta.url));
   const page = await readFile(new URL("../public/applications.html", import.meta.url), "utf8");
   const home = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+  const switchPage = await readFile(new URL("../public/my-job-switch.html", import.meta.url), "utf8");
   const storage = await readFile(new URL("../public/js/storage.js", import.meta.url), "utf8");
   const worker = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
   assert.match(page, /data-applications/);
