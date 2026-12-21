@@ -1,6 +1,6 @@
 const STOP_WORDS = new Set([
-  "about","above","after","again","against","all","also","any","are","because","been","before","being","below","between","both","but","can","could","did","does","doing","down","during","each","few","for","from","further","had","has","have","having","here","how","into","its","itself","just","more","most","other","our","out","over","own","same","should","some","such","than","that","the","their","them","then","there","these","they","this","those","through","under","until","very","was","were","what","when","where","which","while","who","why","will","with","would","you","your",
-  "ability","candidate","company","experience","including","job","knowledge","preferred","required","responsibilities","role","skills","strong","team","work","working","years"
+  "about","above","after","and","again","against","all","also","any","are","because","been","before","being","below","between","both","but","can","could","did","does","doing","down","during","each","few","for","from","further","had","has","have","having","here","how","into","its","itself","just","more","most","other","our","out","over","own","same","should","some","such","than","that","the","their","them","then","there","these","they","this","those","through","under","until","very","was","were","what","when","where","which","while","who","why","will","with","would","you","your",
+  "ability","candidate","company","looking","my","resume","text","we","experience","including","job","knowledge","preferred","required","responsibilities","role","skills","strong","team","work","working","years"
 ]);
 
 export function extractKeywords(source, limit = 40) {
