@@ -42,6 +42,10 @@ export function normalizeApplications(value) {
   });
 }
 
+export function isValidApplications(value) {
+  try { normalizeApplications(value); return true; } catch { return false; }
+}
+
 export function summarizeApplications(records) {
   const summary = { total: records.length, active: 0, interviews: 0, offers: 0, followUpsDue: 0 };
   const now = new Date();
