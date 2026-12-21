@@ -26,6 +26,7 @@ test("validates imported records and duplicate IDs", () => {
   assert.equal(normalizeApplications([sample()]).length, 1);
   assert.equal(isValidApplications([sample()]), true);
   assert.equal(isValidApplications([{ company: "missing ID" }]), false);
+  assert.equal(isValidApplications([{ ...sample(), status: "unknown" }]), false);
   assert.throws(() => normalizeApplications([sample(), sample()]), /unique ID/);
   assert.throws(() => normalizeApplications("bad"), /list/);
 });
