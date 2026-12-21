@@ -44,7 +44,8 @@ export function normalizeApplications(value) {
 
 export function summarizeApplications(records) {
   const summary = { total: records.length, active: 0, interviews: 0, offers: 0, followUpsDue: 0 };
-  const now = new Date();\n  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   for (const record of records) {
     if (!["Rejected", "Withdrawn"].includes(record.status)) summary.active += 1;
     if (record.status === "Interview" || record.status === "Assessment") summary.interviews += 1;
