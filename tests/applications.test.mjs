@@ -19,6 +19,7 @@ test("requires company and role", () => {
 test("rejects unsafe job URLs and invalid dates", () => {
   assert.throws(() => normalizeApplication(sample({ url: "javascript:alert(1)" })), /http or https/);
   assert.throws(() => normalizeApplication(sample({ appliedDate: "22-12-2026" })), /valid date/);
+  assert.throws(() => normalizeApplication(sample({ appliedDate: "2026-02-31" })), /valid date/);
 });
 
 test("validates imported records and duplicate IDs", () => {
