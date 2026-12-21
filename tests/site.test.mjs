@@ -60,6 +60,7 @@ test("all eight guides are marked for owner review and include examples", async 
 });
 
 test("HTML canonicals and sitemap use extensionless routes", async () => {
+  const root = fileURLToPath(new URL("../public/", import.meta.url));
   const pages = (await filesUnder(root)).filter((path) => path.endsWith(".html"));
   for (const page of pages) {
     const html = await readFile(page, "utf8");
@@ -106,7 +107,6 @@ test("browser UI scripts never use innerHTML", async () => {
 });
 
 test("job application tracker is linked, private, and included in offline assets", async () => {
-  const root = fileURLToPath(new URL("../public/", import.meta.url));
   const page = await readFile(new URL("../public/applications.html", import.meta.url), "utf8");
   const home = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
   const switchPage = await readFile(new URL("../public/my-job-switch.html", import.meta.url), "utf8");
