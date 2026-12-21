@@ -79,3 +79,15 @@ Phase 5 complete: resume steps retain live preview/completion, blank sections st
 Phase 6 complete: guide and trust pages use a narrower editorial reading measure and the shared shell; all eight original guides remain marked OWNER TO REVIEW.
 Phase 7 complete with limits recorded: 15/15 Node tests pass; every public JS module passes `node --check`; 23/23 sitemap routes and `/ads.txt` return HTTP 200 locally with raw HTML, expected titles/email/canonicals, and no redirects; static links resolve. Mobile review at 360px covered home, salary, resume and guide pages; desktop review at 1280px covered home, salary and calculator split layout. Keyboard Tab reached a visible focus ring. Print CSS and hidden empty resume fields have regression coverage, but the browser print preview was not inspectable. Browser console logs and full PWA install/offline behavior are not available to verify in this environment.
 Phase 8 complete: final GitHub Pages workflow run `50898009934` succeeded after adding `actions: read`. Raw `curl` (no JavaScript) returned HTTP 200 and zero redirects for all 23 live sitemap URLs; each had the expected title, static contact email, and exact extensionless canonical. `/ads.txt` returned HTTP 200 with the configured record. Live browser accessibility state showed the redesigned home and salary pages; the live ₹12,00,000 estimate displayed ₹85,386.67/month, and the test CTC was cleared after checking. Print preview, browser console logs, native app installation, and offline mode remain NOT VERIFIED.
+
+
+## NaukriKit 2.0 implementation (2026-12-22)
+
+- [x] Add browser-local job application tracker: company, role, location, work mode, annual CTC, stage, applied date, follow-up date, job URL and notes.
+- [x] Add pipeline metrics, search, stage filter, status updates, deletion, JSON export/import with duplicate-ID protection.
+- [x] Keep records local-only; no account, API, database, scraping, paid dependency or remote persistence.
+- [x] Include application data in the existing full-data backup/import allowlist and service-worker offline shell.
+- [x] Link tracker from homepage; add responsive page styles and shared static metadata/footer rendering.
+- [x] Add unit/integration tests and a GitHub Actions Node test + syntax-check workflow.
+- [ ] Verify final CI green and review rendered page at mobile/desktop widths before merge.
+- [ ] Merge only after CI passes; Pages deployment remains main-branch workflow gated.
