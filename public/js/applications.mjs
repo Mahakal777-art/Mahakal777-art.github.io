@@ -6,6 +6,7 @@ export function normalizeApplication(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("Enter valid application details.");
   const company = text(input.company, 100);
   const role = text(input.role, 120);
+  if (input.status != null && input.status !== "" && !APPLICATION_STATUSES.includes(input.status)) throw new TypeError("Choose a supported application stage.");
   const status = APPLICATION_STATUSES.includes(input.status) ? input.status : "Saved";
   const appliedDate = text(input.appliedDate, 10);
   const followUpDate = text(input.followUpDate, 10);
