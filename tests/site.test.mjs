@@ -105,3 +105,21 @@ test("browser UI scripts never use innerHTML", async () => {
     assert.doesNotMatch(await readFile(script, "utf8"), /\.innerHTML\b/, `${script} uses innerHTML`);
   }
 });
+
+test("job application tracker is linked, private, and included in offline assets", async () => {
+  const root = fileURLToPath(new URL("../public/", import.meta.url));
+  const page = await readFile(new URL("../public/applications.html", import.meta.url), "utf8");
+  const home = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+  const storage = await readFile(new URL("../public/js/storage.js", import.meta.url), "utf8");
+  const worker = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
+  assert.match(page, /data-applications/);
+  assert.match(page, /applications-ui\.js/);
+  assert.match(page, /applications\.css/);
+  assert.match(page, /Your records stay in this browser/);
+  assert.match(home, /href="\/applications"/);
+  assert.match(storage, /"applications"/);
+  for (const asset of ["/applications", "/css/applications.css", "/js/applications.mjs", "/js/applications-ui.js"]) {
+    assert.ok(worker.includes(asset), `offline shell is missing ${asset}`);
+  }
+  assert.ok(root.endsWith("public"));
+});
