@@ -27,12 +27,27 @@ if (form) {
   function render(lines, isError = false) {
     result.replaceChildren();
     result.hidden = false;
-    for (const line of lines) {
+    for (const [index, line] of lines.entries()) {
       const p = document.createElement("p");
       p.textContent = line;
       if (isError) p.className = "error";
+      else if (index === 0) p.className = "result-hero result-prompt";
       result.append(p);
     }
+  }
+
+  function showPrompt(headingText, figureText, noteText) {
+    result.replaceChildren();
+    result.hidden = false;
+    const heading = document.createElement("h2");
+    heading.textContent = headingText;
+    const figure = document.createElement("p");
+    figure.className = "result-hero result-prompt";
+    figure.textContent = figureText;
+    const note = document.createElement("p");
+    note.className = "result-label";
+    note.textContent = noteText;
+    result.append(heading, figure, note);
   }
 
   function renderSalary(output) {
@@ -71,15 +86,37 @@ if (form) {
     result.append(heading, figure, label);
   }
 
-  const updateLiveSalary = () => {
+  const updateLive = () => {
     persist();
-    if (type !== "salary" || !form.checkValidity()) return;
-    try { renderSalary(calculateSalary(values())); } catch (error) { render([error.message], true); }
+    const data = values();
+    try {
+      if (type === "salary") {
+        if (form.checkValidity()) renderSalary(calculateSalary(data));
+        else showPrompt("Estimated monthly in-hand", data.ctc ? "Check the entered values" : "Enter your annual CTC", "Before income tax · estimate only");
+      }
+      if (type === "notice") {
+        if (data.resignationDate && data.noticeDays !== "" && form.checkValidity()) {
+          const output = calculateNotice(data);
+          render([`Last working day: ${output.lastWorkingDay}`,
+            ...(output.buyoutEstimate === null ? [] : [`Buyout estimate: ${money.format(output.buyoutEstimate)}`])]);
+        } else showPrompt("Last working day", "Enter a date and notice period", "The resignation date is day zero.");
+      }
+      if (type === "ctc") {
+        const components = [data.component1, data.component2, data.component3, data.component4].filter((value) => value !== "");
+        const hasHike = data.currentCTC !== "" && data.hikePct !== "";
+        if (components.length || hasHike) {
+          const lines = [];
+          if (components.length) lines.push(`Sum of compensation components: ${money.format(sumCTC(components))}`);
+          if (hasHike) lines.push(`New CTC after hike: ${money.format(ctcAfterHike(data.currentCTC, data.hikePct))}`);
+          render(lines);
+        } else showPrompt("CTC estimate", "Enter offer details", "Estimate only.");
+      }
+    } catch (error) { render([error.message], true); }
   };
 
-  form.addEventListener("input", updateLiveSalary);
-  form.addEventListener("change", updateLiveSalary);
-  updateLiveSalary();
+  form.addEventListener("input", updateLive);
+  form.addEventListener("change", updateLive);
+  updateLive();
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;

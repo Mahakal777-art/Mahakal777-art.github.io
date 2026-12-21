@@ -49,8 +49,32 @@ Do not add a custom domain, set `workers_dev` false, or add ad units. Keep calcu
 
 ## New work (2026-12-22): GitHub Pages root site for AdSense submission
 
-- [ ] Prepare root GitHub Pages URL `https://mahakal777-art.github.io/` and update extensionless canonicals, sitemap and robots from the Cloudflare origin.
-- [ ] Publish the static `/public` files from a public `mahakal777-art.github.io` repository using GitHub Pages Actions (no app build or runtime dependency).
-- [ ] Verify the live Pages URL and all sitemap routes with raw curl; provide the domain entry value for AdSense.
+- [x] Prepare root GitHub Pages URL `https://mahakal777-art.github.io/` and update extensionless canonicals, sitemap and robots from the Cloudflare origin.
+- [x] Publish the static `/public` files from the public `mahakal777-art.github.io` repository using GitHub Pages Actions (no app build or runtime dependency).
+- [x] Verify the live Pages URL and all sitemap routes with raw curl; provide the domain entry value for AdSense.
 
 GitHub CLI is authenticated as `Mahakal777-art`; there is no existing root Pages repository. The user requested this move after showing AdSense rejecting the nested workers.dev URL and suggesting its parent host. Keep the existing Cloudflare deployment untouched while publishing GitHub Pages.
+
+
+- 2026-12-22 deployment evidence: node tests passed 10/10 before publish. Public repository https://github.com/Mahakal777-art/Mahakal777-art.github.io was deployed by GitHub Actions run 50884934771, which succeeded. Raw curl returned HTTP 200 with zero redirects for all 23 extensionless sitemap URLs; each response contained its expected title, static contact email, and exact canonical. The ads.txt request returned HTTP 200 with the configured Google publisher record. A live browser check confirmed the homepage title, grouped tools, quick estimate controls, and visible contact email. Google AdSense review and approval are outside this verification.
+
+## New work (2026-12-22): premium product redesign and relaunch
+
+- [x] Phase 1: Audit current product, visual baseline, and user journeys; preserve formulas and establish the regression baseline.
+- [x] Phase 2: Create the refined design system and shared shell across every route.
+- [x] Phase 3: Rebuild the home experience around a crisp promise, one useful first action, and clear paths.
+- [x] Phase 4: Polish calculators and offer tools with calm inputs, legible results, and helpful explanations.
+- [x] Phase 5: Polish resume, cover letter, checklist, and job-switch journeys with return-worthy progress states.
+- [x] Phase 6: Bring guides and trust pages into the same high-quality editorial experience.
+- [x] Phase 7: Verify functionality, accessibility, keyboard use, responsive layouts, print, links, and console behavior.
+- [ ] Phase 8: Deploy to GitHub Pages and verify the live release and sitemap routes.
+
+Design direction: editorial and precise, quiet confidence, strong typography, clear hierarchy, polished motion, useful personalization, and no fake metrics or testimonials. Keep plain HTML/CSS/vanilla ES modules, local-only data, and the current calculator formulas and expected values.
+
+Phase 1 audit: the current live home opened successfully but led with a generic headline, undifferentiated tool cards, and no strong empty-state journey. Shared components felt like basic bordered panels, so the next pass prioritizes a distinct editorial hierarchy, calm motion, helpful wayfinding, and evidence-based continuation. Baseline `node --test tests/calculators.test.mjs tests/site.test.mjs` passed 10/10. Formula modules and expected numeric values are locked for this work.
+Phase 2 complete: replaced the color/spacing token system, rebuilt the common header/footer and mobile dock, added route-aware navigation and theme labels, regenerated all 24 static HTML files, and kept all 10 targeted tests green.
+Phase 3 complete: the home now opens on a clear promise and live salary estimate with practical presets, then guides visitors into Apply / Offer / Switch and a browser-local progress area. Browser review: 360px showed no horizontal overflow and exposed the initial estimate controls; after choosing ₹12L the live result was ₹85,387/month. At 1280px, the estimate and progress areas sat in a balanced two-column layout. The restored desktop preview filled its viewport; the temporary viewport override was reset.
+Phase 4 complete: calculator panels received shared result/input styling and live updates for salary, notice and CTC; experience totals update as dates change. Browser checks confirmed ₹85,386.67 per month for ₹12L salary, ₹3,00,000 component sum and ₹13,20,000 after a 10% hike, 21 March 2027 for the notice date, and 3y 2m 5d for the experience example. Clearing a prior CTC result revealed a stale value, so UI state now returns to its prompt across calculators. Calculation modules and original expected values remain unchanged.
+Phase 5 complete: resume steps retain live preview/completion, blank sections stay hidden, cover-letter recipient fields now appear in the preview, checklist progress updates, and the switch dashboard keeps the local timeline/data tools. Browser checks showed resume completion 2/10 with live name and summary preview, cover letter company/role rendering, and checklist progress moving 0/7 → 1/7 → 0/7. Test values were cleared afterwards. Empty resume print CSS is covered by a test; print-dialog rendering was attempted but could not be inspected in this browser.
+Phase 6 complete: guide and trust pages use a narrower editorial reading measure and the shared shell; all eight original guides remain marked OWNER TO REVIEW.
+Phase 7 complete with limits recorded: 15/15 Node tests pass; every public JS module passes `node --check`; 23/23 sitemap routes and `/ads.txt` return HTTP 200 locally with raw HTML, expected titles/email/canonicals, and no redirects; static links resolve. Mobile review at 360px covered home, salary, resume and guide pages; desktop review at 1280px covered home, salary and calculator split layout. Keyboard Tab reached a visible focus ring. Print CSS and hidden empty resume fields have regression coverage, but the browser print preview was not inspectable. Browser console logs and full PWA install/offline behavior are not available to verify in this environment.

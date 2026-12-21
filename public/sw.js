@@ -1,4 +1,4 @@
-const CACHE_NAME = "naukrikit-shell-v1.2.0";
+const CACHE_NAME = "naukrikit-shell-v1.3.0";
 const CORE_URLS = [
   "/", "/salary", "/notice", "/experience", "/ctc", "/resume", "/cover-letter", "/guides",
   "/checklist", "/compare-offers", "/my-job-switch", "/about", "/contact", "/privacy",

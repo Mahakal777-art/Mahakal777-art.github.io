@@ -7,7 +7,8 @@ if (savedTheme !== "system") root.dataset.theme = savedTheme;
 const updateThemeButton = () => {
   if (!themeButton) return;
   const dark = root.dataset.theme === "dark" || (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-  themeButton.textContent = dark ? "Use light theme" : "Use dark theme";
+  themeButton.textContent = dark ? "Light" : "Dark";
+  themeButton.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
   themeButton.setAttribute("aria-pressed", String(dark));
 };
 updateThemeButton();
@@ -17,6 +18,18 @@ if (themeButton) themeButton.addEventListener("click", () => {
   root.dataset.theme = next;
   setThemePreference(next);
   updateThemeButton();
+});
+
+const path = location.pathname.replace(/\/+$/, "") || "/";
+const navSection = path === "/" ? "home" :
+  path.startsWith("/guides") ? "guides" :
+  ["/resume", "/cover-letter", "/checklist"].includes(path) ? "apply" :
+  ["/salary", "/ctc", "/compare-offers"].includes(path) ? "offer" :
+  ["/my-job-switch", "/notice", "/experience"].includes(path) ? "switch" : "";
+document.querySelectorAll("[data-nav]").forEach((link) => {
+  const target = link.dataset.nav;
+  const active = target === navSection || (target === "tools" && ["apply", "offer", "switch"].includes(navSection));
+  if (active) link.setAttribute("aria-current", "page");
 });
 
 const clearButton = document.querySelector("[data-clear-data]");

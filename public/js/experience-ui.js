@@ -12,6 +12,45 @@ if (form) {
     currentlyWorking: row.querySelector("[data-current]").checked
   });
   const save = () => saveData("experience", [...list.querySelectorAll(".job-row")].map(rowData));
+  const today = () => {
+    const date = new Date();
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  };
+  function updateExperience() {
+    const rows = [...list.querySelectorAll(".job-row")];
+    if (!form.checkValidity()) {
+      result.replaceChildren();
+      const heading = document.createElement("h2");
+      heading.textContent = "Total experience";
+      const hint = document.createElement("p");
+      hint.className = "result-hero result-prompt";
+      hint.textContent = "Complete the job dates";
+      const note = document.createElement("p");
+      note.className = "result-label";
+      note.textContent = "Overlapping periods count once.";
+      result.append(heading, hint, note);
+      return;
+    }
+    try {
+      const output = calculateExperience(rows.map(rowData), today());
+      result.replaceChildren();
+      const heading = document.createElement("h2");
+      heading.textContent = "Total experience";
+      const figure = document.createElement("p");
+      figure.className = "result-hero result-prompt";
+      figure.textContent = `${output.years}y ${output.months}m ${output.days}d`;
+      const note = document.createElement("p");
+      note.className = "result-label";
+      note.textContent = `${output.totalDays} days · overlapping periods merged`;
+      result.append(heading, figure, note);
+    } catch (error) {
+      result.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "error";
+      message.textContent = error.message;
+      result.append(message);
+    }
+  }
   function updateRemoveButtons() {
     const rows = [...list.querySelectorAll(".job-row")];
     rows.forEach((row) => { row.querySelector("[data-remove]").disabled = rows.length === 1; });
@@ -56,14 +95,15 @@ if (form) {
     remove.type = "button";
     remove.textContent = "Remove period";
     remove.dataset.remove = "true";
-    remove.addEventListener("click", () => { row.remove(); updateRemoveButtons(); save(); });
+    remove.addEventListener("click", () => { row.remove(); updateRemoveButtons(); save(); updateExperience(); });
     const sync = () => { endWrap.hidden = current.checked; end.required = !current.checked; };
-    current.addEventListener("change", () => { sync(); save(); });
-    row.addEventListener("input", save);
+    current.addEventListener("change", () => { sync(); save(); updateExperience(); });
+    row.addEventListener("input", () => { save(); updateExperience(); });
     row.append(startLabel, start, currentWrap, endWrap, remove);
     list.append(row);
     sync();
     updateRemoveButtons();
+    updateExperience();
   }
 
   const saved = readSaved("experience", []);
@@ -73,23 +113,7 @@ if (form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    try {
-      const today = new Date();
-      const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-      const output = calculateExperience([...list.querySelectorAll(".job-row")].map(rowData), localToday);
-      result.replaceChildren();
-      result.hidden = false;
-      const message = document.createElement("p");
-      message.textContent = `Total experience: ${output.years} years, ${output.months} months, ${output.days} days (${output.totalDays} days).`;
-      result.append(message);
-      save();
-    } catch (error) {
-      result.replaceChildren();
-      result.hidden = false;
-      const message = document.createElement("p");
-      message.className = "error";
-      message.textContent = error.message;
-      result.append(message);
-    }
+    updateExperience();
+    save();
   });
 }

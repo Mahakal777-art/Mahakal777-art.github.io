@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE } from "../site.config.mjs";
 
@@ -34,6 +34,16 @@ test("every HTML page has static AdSense account metadata and script", async () 
   }
 });
 
+test("brand and contact email are present in every static HTML page", async () => {
+  const pages = (await filesUnder(fileURLToPath(new URL("../public/", import.meta.url)))).filter((path) => path.endsWith(".html"));
+  for (const page of pages) {
+    const html = await readFile(page, "utf8");
+    assert.match(html, /<title>[^<]*\| NaukriKit India<\/title>/, `${page} has no static brand in its title`);
+    assert.ok(html.includes("hemant@shivgangaconsulting.in"), `${page} has no static contact email`);
+    assert.ok(html.includes("data-site-brand>NaukriKit India</span>"), `${page} has no static brand text`);
+  }
+});
+
 test("ads.txt has the configured publisher record", async () => {
   const record = await readFile(new URL("../public/ads.txt", import.meta.url), "utf8");
   assert.equal(record, "google.com, pub-4183895966428727, DIRECT, f08c47fec0942fa0\n");
@@ -46,5 +56,52 @@ test("all eight guides are marked for owner review and include examples", async 
     const html = await readFile(guide, "utf8");
     assert.ok(html.includes("OWNER TO REVIEW"), `${guide} is missing its review marker`);
     assert.match(html, /Worked example/i, `${guide} is missing a worked example`);
+  }
+});
+
+test("HTML canonicals and sitemap use extensionless routes", async () => {
+  const root = fileURLToPath(new URL("../public/", import.meta.url));
+  const pages = (await filesUnder(root)).filter((path) => path.endsWith(".html"));
+  for (const page of pages) {
+    const html = await readFile(page, "utf8");
+    assert.doesNotMatch(html, /href="\/[^\"]+\.html(?:[?#\"])/i, `${page} has an internal HTML link`);
+    if (page.endsWith(`${sep}404.html`)) continue;
+    const rel = relative(root, page).replaceAll(sep, "/");
+    const route = rel === "index.html" ? "/" : `/${rel.replace(/\.html$/i, "")}`;
+    assert.ok(html.includes(`<link rel="canonical" href="${SITE.origin}${route}">`), `${page} has the wrong canonical`);
+  }
+  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  assert.doesNotMatch(sitemap, /<loc>[^<]+\.html<\/loc>/i);
+});
+
+test("all static internal links resolve to a public page or asset", async () => {
+  const root = fileURLToPath(new URL("../public/", import.meta.url));
+  const files = await filesUnder(root);
+  const publicPaths = new Set(files.map((file) => `/${relative(root, file).replaceAll(sep, "/")}`));
+  for (const page of files.filter((file) => file.endsWith(".html"))) {
+    const html = await readFile(page, "utf8");
+    for (const [, href] of html.matchAll(/\bhref="([^"#]+(?:#[^"]*)?)"/gi)) {
+      if (/^(?:https?:|mailto:|tel:|data:)/i.test(href)) continue;
+      const pathname = new URL(href, "https://site.test/").pathname;
+      const candidates = pathname === "/" ? ["/index.html"] : pathname.endsWith("/") ? [`${pathname}index.html`] : [pathname, `${pathname}.html`];
+      assert.ok(candidates.some((candidate) => publicPaths.has(candidate)), `${page} links to missing ${href}`);
+    }
+  }
+});
+
+test("resume print rules hide empty content and never print a name placeholder", async () => {
+  const resume = await readFile(new URL("../public/resume.html", import.meta.url), "utf8");
+  const styles = await readFile(new URL("../public/css/styles.css", import.meta.url), "utf8");
+  const script = await readFile(new URL("../public/js/resume-ui.js", import.meta.url), "utf8");
+  assert.doesNotMatch(`${resume}${script}`, /Your Name/);
+  assert.match(styles, /body\.resume-page \.resume-preview section:has\(p\[data-preview\]:empty\) \{ display: none !important; \}/);
+  assert.match(script, /section\.hidden = !content/);
+});
+
+test("browser UI scripts never use innerHTML", async () => {
+  const scripts = (await filesUnder(fileURLToPath(new URL("../public/js/", import.meta.url))))
+    .filter((path) => /\.(?:js|mjs)$/.test(path));
+  for (const script of scripts) {
+    assert.doesNotMatch(await readFile(script, "utf8"), /\.innerHTML\b/, `${script} uses innerHTML`);
   }
 });

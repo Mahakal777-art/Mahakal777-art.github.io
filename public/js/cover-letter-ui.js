@@ -3,18 +3,22 @@ import { readSaved, saveData } from "./storage.js";
 const form = document.querySelector("#letter-form");
 if (form) {
   const fields = [...form.querySelectorAll("[name]")];
-  const starter = "Dear Hiring Manager,\n\nI am writing to apply for the role. My experience and skills align with the needs of this position.\n\n[Add one specific example of relevant work and why you are interested in the company.]\n\nThank you for your consideration. I would welcome a conversation about my application.\n\nSincerely,\nYour Name";
+  const starter = "Dear Hiring Manager,\n\nI am writing to apply for the role. I am interested in the opportunity and would welcome a conversation about how my experience and skills may fit your team's needs.\n\nThank you for your consideration.\n\nSincerely,";
   const saved = readSaved("cover-letter");
   fields.forEach((field) => { if (typeof saved[field.name] === "string") field.value = saved[field.name]; });
   if (!form.elements.letterBody.value) form.elements.letterBody.value = starter;
   const val = (name) => form.elements[name].value.trim();
-  const preview = (name, text) => { document.querySelector(`[data-letter="${name}"]`).textContent = text; };
+  const preview = (name, text) => {
+    const output = document.querySelector(`[data-letter="${name}"]`);
+    output.textContent = text;
+    if (["sender", "senderEmail", "date", "company"].includes(name)) output.hidden = !text;
+  };
   const update = () => {
     saveData("cover-letter", Object.fromEntries(fields.map((field) => [field.name, field.value])));
     preview("sender", val("sender"));
     preview("senderEmail", val("senderEmail"));
     preview("date", val("letterDate"));
-    preview("company", val("company"));
+    preview("company", [val("company"), val("role")].filter(Boolean).join(" · "));
     preview("greeting", val("manager") ? `Dear ${val("manager")},` : "Dear Hiring Manager,");
     preview("body", val("letterBody").replace(/^Dear (Hiring Manager|.+?),\s*/i, ""));
   };
