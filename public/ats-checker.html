@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume keyword checker | NaukriKit India</title>
+  <meta name="description" content="Compare your resume with a job description using a private, local keyword coverage check. No account or upload required.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/ats-checker.css">
+  <script type="module" src="/js/site.js"></script><script type="module" src="/js/ats-checker-ui.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="google-adsense-account" content="ca-pub-4183895966428727">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4183895966428727" crossorigin="anonymous"></script>
+</head>
+<body>
+<main class="ats-page">
+  <p><a href="/#tools">Home / Apply tools</a></p>
+  <p class="eyebrow">NaukriKit 2.0 · Resume alignment</p>
+  <h1>Make your resume<br>more relevant to the role.</h1>
+  <p class="lede">Compare the words in your resume with a job description. Find useful gaps before you apply.</p>
+  <div class="ats-disclaimer"><strong>What this checks</strong><span>Keyword coverage only. This is not an actual ATS score, hiring prediction or guarantee of passing an employer's screening system.</span></div>
+  <form id="ats-form" class="panel ats-form">
+    <div class="ats-form-heading"><div><p class="eyebrow">Step 1</p><h2>Your resume text</h2></div><button type="button" id="use-saved-resume" class="button secondary">Use my saved resume</button></div>
+    <label for="ats-resume">Paste your resume or load the details saved in this browser *</label>
+    <textarea id="ats-resume" name="resumeText" rows="10" required placeholder="Paste the text from your resume here..."></textarea>
+    <p class="ats-helper">Your text stays in this browser tab. It is not uploaded or saved by this checker.</p>
+    <label for="ats-job">Step 2 · Job description *</label>
+    <textarea id="ats-job" name="jobDescription" rows="10" required placeholder="Paste the full job description here..."></textarea>
+    <button type="submit">Check keyword coverage</button>
+    <p id="ats-status" role="status" aria-live="polite"></p>
+  </form>
+  <section id="ats-results" class="ats-results" hidden aria-live="polite">
+    <div class="ats-score-card"><div><p class="eyebrow">Keyword coverage</p><strong id="ats-score">0%</strong><span id="ats-matched-count">0 of 0 keywords found</span></div><progress id="ats-progress" max="100" value="0" aria-label="Keyword coverage percentage"></progress></div>
+    <div class="ats-term-grid">
+      <article class="panel"><h2>Found in your resume</h2><ul id="ats-matched"></ul></article>
+      <article class="panel"><h2>Consider adding if accurate</h2><ul id="ats-missing"></ul></article>
+    </div>
+    <p class="ats-helper">Only add a missing term when it genuinely describes your skills or experience. Do not copy keywords you cannot support.</p>
+  </section>
+</main>
+<footer class="site-footer"></footer>
+</body></html>
