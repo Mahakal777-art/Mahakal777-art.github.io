@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume builder | NaukriKit India</title>
+  <meta name="description" content="Build a simple single-column resume and print it to a selectable-text PDF.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/styles.css"><script type="module" src="/js/site.js"></script>
+  <script type="module" src="/js/resume-ui.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://mahakal777-art.github.io/resume">
+<meta name="google-adsense-account" content="ca-pub-4183895966428727">
+
+
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4183895966428727" crossorigin="anonymous"></script>
+</head>
+<body class="resume-page"><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="NaukriKit India home"><span data-site-brand>NaukriKit India</span></a><div class="header-actions"><nav class="desktop-nav" aria-label="Main navigation"><a href="/#tools">Tools</a><a href="/guides">Guides</a><a href="/about">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Use dark theme</button></div></div></header><main>
+  <p class="no-print"><a href="/#tools">Home / Apply tools</a></p><p class="eyebrow no-print">Application toolkit</p>
+  <h1 class="no-print">Resume builder</h1>
+  <p class="lede no-print">Add the details you want to include. Empty sections stay out of the print version.</p>
+  <div class="resume-layout">
+    <form id="resume-form" class="resume-steps no-print">
+      <div class="resume-meter"><label for="resume-progress">Completion</label><progress id="resume-progress" max="10" value="0"></progress><span id="resume-completion">0/10</span></div>
+      <p class="resume-coach" id="resume-next-step" role="status">Add your name to start.</p>
+      <details open><summary>1. Contact details</summary><div class="form-grid">
+        <div><label for="name">Full name</label><input id="name" name="name" autocomplete="name"></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="location">Location</label><input id="location" name="location" autocomplete="address-level2"></div>
+        <div class="wide"><label for="website">Website or profile link</label><input id="website" name="website" type="url" placeholder="https://"></div>
+      </div></details>
+      <details><summary>2. Summary and skills</summary><div>
+        <label for="summary">Professional summary</label><textarea id="summary" name="summary"></textarea>
+        <label for="skills">Skills (one line or item per line)</label><textarea id="skills" name="skills"></textarea>
+      </div></details>
+      <details><summary>3. Experience and projects</summary><div>
+        <label for="experience">Experience</label><textarea id="experience" name="experience" placeholder="Role, employer, dates and contributions"></textarea>
+        <label for="projects">Projects</label><textarea id="projects" name="projects"></textarea>
+      </div></details>
+      <details><summary>4. Education</summary><div><label for="education">Education</label><textarea id="education" name="education"></textarea></div></details>
+      <div class="form-actions"><button type="button" id="print-resume">Print / save as PDF</button><span id="resume-status" aria-live="polite"></span></div>
+    </form>
+    <article id="resume-preview" class="resume-preview" aria-label="Resume preview">
+      <h1 data-preview="name"></h1><p data-preview="contact" hidden></p>
+      <section hidden><h2>Professional Summary</h2><p data-preview="summary"></p></section>
+      <section hidden><h2>Skills</h2><p data-preview="skills"></p></section>
+      <section hidden><h2>Experience</h2><p data-preview="experience"></p></section>
+      <section hidden><h2>Projects</h2><p data-preview="projects"></p></section>
+      <section hidden><h2>Education</h2><p data-preview="education"></p></section>
+    </article>
+  </div>
+</main><footer class="site-footer"><div class="footer-inner"><p><strong>NaukriKit India</strong> · Practical job preparation tools</p><nav aria-label="Footer navigation"><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><p>Contact: <a data-site-email href="mailto:hemant@shivgangaconsulting.in">hemant@shivgangaconsulting.in</a></p><div class="clear-data"><button type="button" data-clear-data>Clear my data</button><span data-clear-status aria-live="polite"></span></div><aside class="install-hint" data-install-hint hidden><span data-install-copy>Save this toolkit: bookmark it for later.</span><button type="button" data-install-app hidden>Install app</button><button type="button" data-dismiss-hint>Dismiss</button></aside></div><nav class="mobile-nav" aria-label="Quick navigation"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="/resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg><span>Apply</span></a><a href="/salary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/></svg><span>Offer</span></a><a href="/my-job-switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3m4 13H5l3 3"/></svg><span>Switch</span></a></nav></footer></body></html>

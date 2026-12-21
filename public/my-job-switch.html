@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My job switch | NaukriKit India</title>
+  <meta name="description" content="Track a resignation date, last working day countdown, checklist progress and saved resume in this browser.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/site.js"></script><script type="module" src="/js/job-switch-ui.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://mahakal777-art.github.io/my-job-switch">
+<meta name="google-adsense-account" content="ca-pub-4183895966428727">
+
+
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4183895966428727" crossorigin="anonymous"></script>
+</head>
+<body><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="NaukriKit India home"><span data-site-brand>NaukriKit India</span></a><div class="header-actions"><nav class="desktop-nav" aria-label="Main navigation"><a href="/#tools">Tools</a><a href="/guides">Guides</a><a href="/about">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Use dark theme</button></div></div></header><main>
+  <p><a href="/#tools">Home / Switch job tools</a></p><p class="eyebrow">Your local dashboard</p><h1>My job switch</h1>
+  <p class="lede">Keep your dates and preparation progress together. These details stay in this browser.</p>
+  <section class="switch-plan" aria-labelledby="switch-plan-title"><h2 id="switch-plan-title">Your switch plan</h2><ol class="switch-timeline">
+    <li data-milestone="date">Set a last working day<small>Choose a resignation date and notice period.</small><span>Next</span></li>
+    <li data-milestone="resume">Prepare your application<small>Fill in the resume details you want to share.</small><span>Waiting</span></li>
+    <li data-milestone="interview">Prepare for interviews<small>Work through the checklist at your pace.</small><span>Waiting</span></li>
+  </ol></section>
+  <div class="dashboard-grid">
+    <section class="panel"><h2>Last working day</h2>
+      <form id="switch-form">
+        <label for="switch-resignation">Resignation date</label><input id="switch-resignation" name="resignationDate" type="date" required>
+        <label for="switch-notice">Notice period (calendar days)</label><input id="switch-notice" name="noticeDays" type="number" min="0" max="36500" step="1" required>
+        <button type="submit">Calculate and save</button>
+      </form>
+      <p id="switch-last-day" class="result-hero" aria-live="polite">Add a resignation date and notice period.</p>
+      <p id="switch-countdown" class="result-label"></p>
+      <button id="download-calendar" type="button" disabled>Download last day + reminders (.ics)</button>
+      <p class="muted">The calendar file includes reminders 7 days and 1 day before the date.</p>
+    </section>
+    <section class="panel"><h2>Checklist progress</h2><p id="switch-checklist-progress">0 of 7 items complete</p><progress id="switch-checklist-meter" max="7" value="0"></progress><p><a href="/checklist">Continue the interview checklist</a></p></section>
+    <section class="panel"><h2>Saved resume</h2><p id="switch-resume-status">No resume fields saved yet.</p><p><a href="/resume">Open your resume builder</a></p></section>
+    <section class="panel"><h2>Move your data</h2><p>Export or import your saved tool details as a JSON file.</p>
+      <div class="form-actions"><button id="export-data" type="button">Export my data</button></div>
+      <label for="import-file">Import a NaukriKit JSON file</label><input id="import-file" type="file" accept="application/json,.json">
+      <button id="import-data" type="button">Import data</button><p id="data-transfer-status" aria-live="polite"></p>
+    </section>
+  </div>
+</main><footer class="site-footer"><div class="footer-inner"><p><strong>NaukriKit India</strong> · Practical job preparation tools</p><nav aria-label="Footer navigation"><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><p>Contact: <a data-site-email href="mailto:hemant@shivgangaconsulting.in">hemant@shivgangaconsulting.in</a></p><div class="clear-data"><button type="button" data-clear-data>Clear my data</button><span data-clear-status aria-live="polite"></span></div><aside class="install-hint" data-install-hint hidden><span data-install-copy>Save this toolkit: bookmark it for later.</span><button type="button" data-install-app hidden>Install app</button><button type="button" data-dismiss-hint>Dismiss</button></aside></div><nav class="mobile-nav" aria-label="Quick navigation"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="/resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg><span>Apply</span></a><a href="/salary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/></svg><span>Offer</span></a><a href="/my-job-switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3m4 13H5l3 3"/></svg><span>Switch</span></a></nav></footer></body></html>

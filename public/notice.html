@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notice period calculator | NaukriKit India</title>
+  <meta name="description" content="Estimate a last working day from a resignation date and notice period, with an optional buyout estimate.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/site.js"></script><script type="module" src="/js/calculator-ui.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://mahakal777-art.github.io/notice">
+<meta name="google-adsense-account" content="ca-pub-4183895966428727">
+
+
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4183895966428727" crossorigin="anonymous"></script>
+</head>
+<body><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="NaukriKit India home"><span data-site-brand>NaukriKit India</span></a><div class="header-actions"><nav class="desktop-nav" aria-label="Main navigation"><a href="/#tools">Tools</a><a href="/guides">Guides</a><a href="/about">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Use dark theme</button></div></div></header><main>
+  <p><a href="/#tools">Home / Switch job tools</a></p><p class="eyebrow">Switch planner</p><h1>Notice period calculator</h1>
+  <p class="lede">Add calendar days to your resignation date. A buyout figure is an estimate only.</p>
+  <div class="calculator-layout">
+    <section id="calculator-result" class="calculator-result" aria-live="polite"><h2>Last working day</h2><p class="result-hero">Enter a date and notice period</p><p class="result-label">The resignation date is day zero.</p></section>
+    <form id="calculator-form" class="panel" data-calculator="notice">
+      <label for="resignationDate">Resignation date</label><input id="resignationDate" name="resignationDate" type="date" required>
+      <label for="noticeDays">Notice period (calendar days)</label><input id="noticeDays" name="noticeDays" type="number" min="0" max="36500" step="1" required>
+      <label><input name="buyout" type="checkbox" value="true"> Include buyout estimate</label>
+      <div data-buyout-fields hidden><label for="monthlyBasic">Monthly basic salary (₹)</label><input id="monthlyBasic" name="monthlyBasic" type="number" min="0" step="any"><label for="divisor">Days used in daily-rate calculation</label><input id="divisor" name="divisor" type="number" min="0.000001" max="366" step="any" value="30"></div>
+      <button type="submit">Calculate</button>
+    </form>
+  </div>
+  <details class="how-calculated"><summary>How this is calculated</summary><p>Last working day = resignation date + the entered number of calendar days. If buyout is selected, the daily estimate is monthly basic divided by the editable day basis, then multiplied by the notice days.</p></details>
+</main><footer class="site-footer"><div class="footer-inner"><p><strong>NaukriKit India</strong> · Practical job preparation tools</p><nav aria-label="Footer navigation"><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><p>Contact: <a data-site-email href="mailto:hemant@shivgangaconsulting.in">hemant@shivgangaconsulting.in</a></p><div class="clear-data"><button type="button" data-clear-data>Clear my data</button><span data-clear-status aria-live="polite"></span></div><aside class="install-hint" data-install-hint hidden><span data-install-copy>Save this toolkit: bookmark it for later.</span><button type="button" data-install-app hidden>Install app</button><button type="button" data-dismiss-hint>Dismiss</button></aside></div><nav class="mobile-nav" aria-label="Quick navigation"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="/resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg><span>Apply</span></a><a href="/salary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/></svg><span>Offer</span></a><a href="/my-job-switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3m4 13H5l3 3"/></svg><span>Switch</span></a></nav></footer></body></html>
