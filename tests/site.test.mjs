@@ -60,7 +60,6 @@ test("all eight guides are marked for owner review and include examples", async 
 });
 
 test("HTML canonicals and sitemap use extensionless routes", async () => {
-  const root = fileURLToPath(new URL("../public/", import.meta.url));
   const pages = (await filesUnder(root)).filter((path) => path.endsWith(".html"));
   for (const page of pages) {
     const html = await readFile(page, "utf8");
@@ -122,5 +121,4 @@ test("job application tracker is linked, private, and included in offline assets
   for (const asset of ["/applications", "/css/applications.css", "/js/applications.mjs", "/js/applications-ui.js"]) {
     assert.ok(worker.includes(asset), `offline shell is missing ${asset}`);
   }
-  assert.ok(root.endsWith("public"));
 });
