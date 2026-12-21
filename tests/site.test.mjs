@@ -122,3 +122,18 @@ test("job application tracker is linked, private, and included in offline assets
     assert.ok(worker.includes(asset), `offline shell is missing ${asset}`);
   }
 });
+
+test("resume keyword checker is linked, local-only and available offline", async () => {
+  const page = await readFile(new URL("../public/ats-checker.html", import.meta.url), "utf8");
+  const home = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+  const resume = await readFile(new URL("../public/resume.html", import.meta.url), "utf8");
+  const worker = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
+  assert.match(page, /Keyword coverage only/);
+  assert.match(page, /ats-checker-ui\.js/);
+  assert.match(page, /Your text stays in this browser tab/);
+  assert.match(home, /href="\/ats-checker"/);
+  assert.match(resume, /href="\/ats-checker"/);
+  for (const asset of ["/ats-checker", "/css/ats-checker.css", "/js/ats-checker.mjs", "/js/ats-checker-ui.js"]) {
+    assert.ok(worker.includes(asset), `offline shell is missing ${asset}`);
+  }
+});
