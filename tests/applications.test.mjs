@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filterApplications, normalizeApplication, normalizeApplications, summarizeApplications } from "../public/js/applications.mjs";
+import { filterApplications, isValidApplications, normalizeApplication, normalizeApplications, summarizeApplications } from "../public/js/applications.mjs";
 
 const sample = (overrides = {}) => ({ id: "a1", company: "Acme", role: "Support Analyst", status: "Applied", appliedDate: "2026-12-22", ...overrides });
 
@@ -24,6 +24,8 @@ test("rejects unsafe job URLs and invalid dates", () => {
 
 test("validates imported records and duplicate IDs", () => {
   assert.equal(normalizeApplications([sample()]).length, 1);
+  assert.equal(isValidApplications([sample()]), true);
+  assert.equal(isValidApplications([{ company: "missing ID" }]), false);
   assert.throws(() => normalizeApplications([sample(), sample()]), /unique ID/);
   assert.throws(() => normalizeApplications("bad"), /list/);
 });
