@@ -13,7 +13,7 @@ export function normalizeApplication(input) {
   const url = text(input.url, 500);
   if (!company || !role) throw new TypeError("Company and role are required.");
   for (const date of [appliedDate, followUpDate]) {
-    if (date && (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || new Date(date + "T00:00:00Z").toISOString().slice(0, 10) !== date)) throw new TypeError("Use a valid date.");
+    if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || new Date(date + "T00:00:00Z").toISOString().slice(0, 10) !== date)) throw new TypeError("Use a valid date.");
   }
   if (url) {
     let parsed;
@@ -63,5 +63,5 @@ export function summarizeApplications(records) {
 export function filterApplications(records, { query = "", status = "All" } = {}) {
   const needle = text(query, 120).toLocaleLowerCase("en-IN");
   return records.filter((record) => (status === "All" || record.status === status) &&
-    (!needle || [record.company, record.role, record.location, record.notes].some((value) => value.toLocaleLowerCase("en-IN").includes(needle))));
+    (!needle || [record.company, record.role, record.location, record.notes].some((value) => String(value ?? "").toLocaleLowerCase("en-IN").includes(needle))));
 }
