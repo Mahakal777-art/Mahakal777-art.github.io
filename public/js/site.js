@@ -23,7 +23,7 @@ if (themeButton) themeButton.addEventListener("click", () => {
 const path = location.pathname.replace(/\/+$/, "") || "/";
 const navSection = path === "/" ? "home" :
   path.startsWith("/guides") ? "guides" :
-  ["/resume", "/cover-letter", "/checklist"].includes(path) ? "apply" :
+  ["/resume", "/cover-letter", "/checklist", "/applications"].includes(path) ? "apply" :
   ["/salary", "/ctc", "/compare-offers"].includes(path) ? "offer" :
   ["/my-job-switch", "/notice", "/experience"].includes(path) ? "switch" : "";
 document.querySelectorAll("[data-nav]").forEach((link) => {

@@ -1,3 +1,5 @@
+import { isValidApplications } from "./applications.mjs";
+
 const PREFIX = "naukrikit:";
 
 export function readSaved(key, fallback = {}) {
@@ -60,12 +62,13 @@ export function exportSavedData() {
 }
 
 export function importSavedData(bundle) {
-  const allowed = new Set(["resume", "cover-letter", "checklist", "experience", "job-switch", "offers", "theme", "calculator:salary", "calculator:notice", "calculator:ctc"]);
+  const allowed = new Set(["resume", "cover-letter", "checklist", "experience", "job-switch", "offers", "applications", "theme", "calculator:salary", "calculator:notice", "calculator:ctc"]);
   if (!bundle || bundle.version !== 1 || !bundle.entries || typeof bundle.entries !== "object" || Array.isArray(bundle.entries)) return false;
   const entries = Object.entries(bundle.entries);
   if (entries.some(([key, value]) => {
     if (!allowed.has(key)) return true;
     if (key === "experience") return !Array.isArray(value);
+    if (key === "applications") return !isValidApplications(value);
     if (key === "theme") return !["light", "dark", "system"].includes(value);
     return !value || typeof value !== "object" || Array.isArray(value);
   })) return false;

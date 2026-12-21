@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job application tracker | NaukriKit India</title>
+  <meta name="description" content="Privately track job applications, interview stages and follow-up dates in your browser. No account required.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/applications.css">
+  <script type="module" src="/js/site.js"></script><script type="module" src="/js/applications-ui.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="google-adsense-account" content="ca-pub-4183895966428727">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4183895966428727" crossorigin="anonymous"></script>
+</head>
+<body>
+<main class="applications-page" data-applications>
+  <p><a href="/#tools">Home / Career tools</a></p>
+  <p class="eyebrow">NaukriKit 2.0 · Your private job pipeline</p>
+  <h1>Every application.<br>One clear next step.</h1>
+  <p class="lede">Save a role, track the stage and know when to follow up. Your records stay in this browser unless you export them.</p>
+  <section class="application-stats" aria-label="Application overview">
+    <article><span>Total applications</span><strong data-count="total">0</strong></article>
+    <article><span>Active pipeline</span><strong data-count="active">0</strong></article>
+    <article><span>Interviews / tests</span><strong data-count="interviews">0</strong></article>
+    <article><span>Follow-ups due</span><strong data-count="followups">0</strong></article>
+  </section>
+  <div class="application-layout">
+    <section class="panel application-form-panel">
+      <p class="eyebrow">Capture the opportunity</p><h2>Add an application</h2>
+      <form id="application-form">
+        <label for="app-company">Company *</label><input id="app-company" name="company" maxlength="100" required autocomplete="organization" placeholder="Company name">
+        <label for="app-role">Job title *</label><input id="app-role" name="role" maxlength="120" required placeholder="e.g. Application Support Analyst">
+        <div class="form-grid">
+          <div><label for="app-location">Location</label><input id="app-location" name="location" maxlength="100" placeholder="Pune / Remote"></div>
+          <div><label for="app-mode">Work mode</label><select id="app-mode" name="workMode"><option value="">Not specified</option><option>On-site</option><option>Hybrid</option><option>Remote</option></select></div>
+          <div><label for="app-salary">Annual CTC (₹)</label><input id="app-salary" name="salary" type="number" min="0" max="1000000000" step="1" placeholder="600000"></div>
+          <div><label for="app-status">Current stage</label><select id="app-status" name="status"><option>Saved</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select></div>
+          <div><label for="app-applied">Applied / saved date</label><input id="app-applied" name="appliedDate" type="date"></div>
+          <div><label for="app-followup">Follow-up date</label><input id="app-followup" name="followUpDate" type="date"></div>
+        </div>
+        <label for="app-url">Job posting link</label><input id="app-url" name="url" type="url" maxlength="500" placeholder="https://">
+        <label for="app-notes">Notes</label><textarea id="app-notes" name="notes" rows="3" maxlength="1000" placeholder="Recruiter name, next round, reference number..."></textarea>
+        <button type="submit">Save application</button><p id="application-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="application-list-panel">
+      <div class="application-list-heading"><div><p class="eyebrow">Your pipeline</p><h2>Applications</h2></div><button id="application-export" class="button secondary" type="button">Export JSON</button></div>
+      <label for="application-search">Search company, role or notes</label><input id="application-search" type="search" placeholder="Search your saved applications">
+      <label for="application-filter">Filter by stage</label><select id="application-filter"><option>All</option><option>Saved</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select>
+      <label class="import-label" for="application-import">Import previous tracker export</label><input id="application-import" type="file" accept="application/json,.json">
+      <p id="application-empty" class="empty-state">No applications yet. Add your first role to start a private pipeline.</p>
+      <p id="application-no-results" class="empty-state" hidden>No applications match this search or filter.</p>
+      <div id="application-list" class="application-list" aria-live="polite"></div>
+    </section>
+  </div>
+  <aside class="application-privacy"><strong>Private by default</strong><span>No login, no remote database and no job scraping. Keep your export file somewhere safe; it may contain personal notes.</span></aside>
+</main>
+<footer class="site-footer"></footer>
+</body></html>

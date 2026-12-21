@@ -24,6 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/configure-pages@v6.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Render static routes and shared metadata
+        run: node scripts/render-site.mjs
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: ./public
