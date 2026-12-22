@@ -1,64 +1,125 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resume builder | NaukriKit India</title>
-  <meta name="description" content="Build a simple single-column resume and print it to a selectable-text PDF.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Builder Pro | NaukriKit India</title>
+  <meta name="description" content="Build a professional, ATS-readable resume with live preview, local saving and A4 print-to-PDF. Your resume stays on this device.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/styles.css"><script type="module" src="/js/site.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/resume-builder.css">
+  <script type="module" src="/js/site.js"></script>
   <script type="module" src="/js/resume-ui.js"></script>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="canonical" href="https://mahakal777-art.github.io/resume">
-<meta name="google-adsense-account" content="ca-pub-4183895966428727">
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4183895966428727" crossorigin="anonymous"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="canonical" href="https://mahakal777-art.github.io/resume">
+  <meta name="google-adsense-account" content="ca-pub-4183895966428727">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4183895966428727" crossorigin="anonymous"></script>
 </head>
-<body class="resume-page"><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="NaukriKit India home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18V6l7 8 7-8v12M5 6l7 4 7-4"/></svg></span><span class="brand-copy"><span class="brand-name" data-site-brand>NaukriKit India</span><span class="brand-tagline">YOUR NEXT MOVE, IN FOCUS</span></span></a><nav class="desktop-nav" aria-label="Main navigation"><a data-nav="home" href="/">Home</a><a data-nav="tools" href="/#tools">Tools</a><a data-nav="guides" href="/guides">Guides</a></nav><div class="header-actions"><a class="header-plan" href="/my-job-switch">My plan <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">Dark mode</button></div></div></header><main>
-  <p class="no-print"><a href="/#tools">Home / Apply tools</a></p><p class="eyebrow no-print">Application toolkit</p>
-  <h1 class="no-print">Resume builder</h1>
-  <p class="lede no-print">Add the details you want to include. Empty sections stay out of the print version.</p>
-  <p class="no-print"><a href="/ats-checker">Check your resume against a job description →</a></p>
-  <div class="resume-layout">
-    <form id="resume-form" class="resume-steps no-print">
-      <div class="resume-meter"><label for="resume-progress">Completion</label><progress id="resume-progress" max="10" value="0"></progress><span id="resume-completion">0/10</span></div>
-      <p class="resume-coach" id="resume-next-step" role="status">Add your name to start.</p>
-      <details open><summary>1. Contact details</summary><div class="form-grid">
-        <div><label for="name">Full name</label><input id="name" name="name" autocomplete="name"></div>
-        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
-        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div><label for="location">Location</label><input id="location" name="location" autocomplete="address-level2"></div>
-        <div class="wide"><label for="website">Website or profile link</label><input id="website" name="website" type="url" placeholder="https://"></div>
-      </div></details>
-      <details><summary>2. Summary and skills</summary><div>
-        <label for="summary">Professional summary</label><textarea id="summary" name="summary"></textarea>
-        <label for="skills">Skills (one line or item per line)</label><textarea id="skills" name="skills"></textarea>
-      </div></details>
-      <details><summary>3. Experience and projects</summary><div>
-        <label for="experience">Experience</label><textarea id="experience" name="experience" placeholder="Role, employer, dates and contributions"></textarea>
-        <label for="projects">Projects</label><textarea id="projects" name="projects"></textarea>
-      </div></details>
-      <details><summary>4. Education</summary><div><label for="education">Education</label><textarea id="education" name="education"></textarea></div></details>
-      <div class="form-actions"><button type="button" id="print-resume">Print / save as PDF</button><span id="resume-status" aria-live="polite"></span></div>
-    </form>
-    <article id="resume-preview" class="resume-preview" aria-label="Resume preview">
-      <h1 data-preview="name"></h1><p data-preview="contact" hidden></p>
-      <section hidden><h2>Professional Summary</h2><p data-preview="summary"></p></section>
-      <section hidden><h2>Skills</h2><p data-preview="skills"></p></section>
-      <section hidden><h2>Experience</h2><p data-preview="experience"></p></section>
-      <section hidden><h2>Projects</h2><p data-preview="projects"></p></section>
-      <section hidden><h2>Education</h2><p data-preview="education"></p></section>
-    </article>
+<body class="resume-page">
+<header class="site-header"></header>
+<main class="resume-builder-page">
+  <div class="resume-page-intro no-print">
+    <p><a href="/">← Back to NaukriKit home</a> <span aria-hidden="true">/</span> <a href="/#tools">Career tools</a></p>
+    <p class="eyebrow">NaukriKit 2.0 · Private resume workspace</p>
+    <h1>Resume Builder Pro</h1>
+    <p class="lede">Create a clear, professional resume for your next role. Edit once and review the changes in the preview.</p>
+    <p class="resume-privacy-note">Your resume stays in this browser. Nothing is uploaded. You can clear the saved resume whenever you need.</p>
   </div>
-</main><footer class="site-footer"><div class="footer-inner"><div class="footer-brand-lockup"><a class="brand" href="/" aria-label="NaukriKit India home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18V6l7 8 7-8v12M5 6l7 4 7-4"/></svg></span><span class="brand-copy"><span class="brand-name" data-site-brand>NaukriKit India</span><span class="brand-tagline">YOUR NEXT MOVE, IN FOCUS</span></span></a><p>Practical tools for your next career move. Your details stay in this browser.</p></div><nav aria-label="Footer navigation"><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><p>Contact <a data-site-email href="mailto:hemant@shivgangaconsulting.in">hemant@shivgangaconsulting.in</a></p><div class="clear-data"><button type="button" data-clear-data>Clear my data</button><span data-clear-status aria-live="polite"></span></div><aside class="install-hint" data-install-hint hidden><span data-install-copy>Save this toolkit: bookmark it for later.</span><button type="button" data-install-app hidden>Install app</button><button type="button" data-dismiss-hint>Dismiss</button></aside></div><nav class="mobile-nav" aria-label="Quick navigation"><a data-nav="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></a><a data-nav="apply" href="/resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg><span>Apply</span></a><a data-nav="offer" href="/salary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/></svg><span>Offer</span></a><a data-nav="switch" href="/my-job-switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3m4 13H5l3 3"/></svg><span>Switch</span></a></nav></footer></body></html>
+  <div class="resume-view-switch no-print" role="group" aria-label="Choose resume workspace view">
+    <button type="button" data-resume-view="edit" data-active="true" aria-pressed="true">Edit details</button>
+    <button type="button" data-resume-view="preview" data-active="false" aria-pressed="false">Preview</button>
+  </div>
+  <div id="resume-layout" class="resume-layout" data-mobile-view="edit">
+    <form id="resume-form" class="resume-steps no-print" aria-label="Resume details">
+      <div class="resume-meter"><label for="resume-progress">Resume completeness</label><progress id="resume-progress" max="12" value="0"></progress><span id="resume-completion">0/12</span></div>
+      <p class="resume-coach" id="resume-next-step" role="status">Add your full name to start.</p>
+      <details open class="resume-editor-panel">
+        <summary>1. Personal and contact details</summary>
+        <div class="form-grid">
+          <div><label for="resume-name">Full name</label><input id="resume-name" data-field="name" maxlength="180" autocomplete="name" placeholder="Your full name"></div>
+          <div><label for="resume-title">Professional title</label><input id="resume-title" data-field="title" maxlength="140" autocomplete="organization-title" placeholder="e.g. Application Support Analyst"></div>
+          <div><label for="resume-email">Email</label><input id="resume-email" data-field="email" type="email" maxlength="254" autocomplete="email" aria-describedby="resume-email-help" placeholder="you@example.com"><small id="resume-email-help">Enter a valid email address when provided.</small></div>
+          <div><label for="resume-phone">Phone</label><input id="resume-phone" data-field="phone" type="tel" maxlength="32" inputmode="tel" autocomplete="tel" aria-describedby="resume-phone-help" placeholder="+91 98765 43210"><small id="resume-phone-help">Indian mobile number with optional +91 prefix.</small></div>
+          <div><label for="resume-city">City</label><input id="resume-city" data-field="city" maxlength="120" autocomplete="address-level2" placeholder="Pune, Maharashtra"></div>
+          <div><label for="resume-website">Portfolio / profile URL</label><input id="resume-website" data-field="website" type="url" maxlength="500" inputmode="url" placeholder="https://"></div>
+          <div class="wide"><label for="resume-template">Resume template</label><select id="resume-template" data-field="template">
+            <option value="simple-professional">Simple professional</option>
+            <option value="modern-corporate">Modern corporate</option>
+            <option value="it-support">IT support / service desk</option>
+            <option value="application-support">Application support / production support</option>
+            <option value="fresher">Fresher resume</option>
+          </select><small>Changing the template updates the preview without changing your saved details.</small></div>
+        </div>
+      </details>
+      <details open class="resume-editor-panel">
+        <summary>2. Professional summary</summary>
+        <label for="resume-summary">Professional summary</label>
+        <textarea id="resume-summary" data-field="summary" rows="5" maxlength="2500" placeholder="Summarize your experience, strengths and the role you are targeting."></textarea>
+      </details>
+      <details open class="resume-editor-panel">
+        <summary>3. Work experience</summary>
+        <div class="resume-repeater" data-repeater="experience">
+          <div class="resume-repeater-heading"><div><h2>Work experience</h2><p>Add your most relevant roles first.</p></div><button type="button" class="button secondary" data-add-entry="experience">+ Add experience</button></div>
+          <div class="resume-repeat-list" data-repeater-list="experience"></div>
+          <p class="resume-repeat-empty" data-repeater-empty="experience">No experience added yet. Add a role or continue with projects if you are a fresher.</p>
+        </div>
+      </details>
+      <details class="resume-editor-panel">
+        <summary>4. Education</summary>
+        <div class="resume-repeater" data-repeater="education">
+          <div class="resume-repeater-heading"><div><h2>Education</h2><p>Include qualifications relevant to your application.</p></div><button type="button" class="button secondary" data-add-entry="education">+ Add education</button></div>
+          <div class="resume-repeat-list" data-repeater-list="education"></div>
+          <p class="resume-repeat-empty" data-repeater-empty="education">No education added yet. Add a qualification to show your academic background.</p>
+        </div>
+      </details>
+      <details class="resume-editor-panel">
+        <summary>5. Technical and professional skills</summary>
+        <div class="resume-repeater" data-repeater="skills">
+          <div class="resume-repeater-heading"><div><h2>Skills</h2><p>Add one skill per entry, for example Linux, SQL or Incident Management.</p></div><button type="button" class="button secondary" data-add-entry="skills">+ Add skill</button></div>
+          <div class="resume-repeat-list" data-repeater-list="skills"></div>
+          <p class="resume-repeat-empty" data-repeater-empty="skills">No skills added yet. Add tools, technologies and relevant strengths.</p>
+        </div>
+      </details>
+      <details class="resume-editor-panel">
+        <summary>6. Certifications</summary>
+        <div class="resume-repeater" data-repeater="certifications">
+          <div class="resume-repeater-heading"><div><h2>Certifications</h2><p>Only include credentials you have actually earned.</p></div><button type="button" class="button secondary" data-add-entry="certifications">+ Add certification</button></div>
+          <div class="resume-repeat-list" data-repeater-list="certifications"></div>
+          <p class="resume-repeat-empty" data-repeater-empty="certifications">No certifications added yet. This section is optional.</p>
+        </div>
+      </details>
+      <details class="resume-editor-panel">
+        <summary>7. Projects</summary>
+        <div class="resume-repeater" data-repeater="projects">
+          <div class="resume-repeater-heading"><div><h2>Projects</h2><p>Useful for experienced professionals and freshers.</p></div><button type="button" class="button secondary" data-add-entry="projects">+ Add project</button></div>
+          <div class="resume-repeat-list" data-repeater-list="projects"></div>
+          <p class="resume-repeat-empty" data-repeater-empty="projects">No projects added yet. Add a project to show practical work.</p>
+        </div>
+      </details>
+      <details class="resume-editor-panel">
+        <summary>8. Achievements</summary>
+        <div class="resume-repeater" data-repeater="achievements">
+          <div class="resume-repeater-heading"><div><h2>Achievements</h2><p>Use specific, verifiable results where possible.</p></div><button type="button" class="button secondary" data-add-entry="achievements">+ Add achievement</button></div>
+          <div class="resume-repeat-list" data-repeater-list="achievements"></div>
+          <p class="resume-repeat-empty" data-repeater-empty="achievements">No achievements added yet. This section is optional.</p>
+        </div>
+      </details>
+      <div class="resume-actions">
+        <button type="button" id="print-resume">Print / Save as PDF</button>
+        <button type="button" id="clear-resume" class="button secondary">Clear saved resume</button>
+        <p id="resume-status" role="status" aria-live="polite">Your resume is saved only in this browser.</p>
+      </div>
+    </form>
+    <section class="resume-preview-wrap" aria-label="Live resume preview">
+      <div class="resume-preview-heading no-print"><div><p class="eyebrow">Live preview</p><h2>Your resume</h2></div><span>Print format · A4</span></div>
+      <article id="resume-preview" class="resume-preview" aria-label="Resume preview">
+        <div class="resume-empty"><strong>Your resume preview will appear here.</strong><p>Add your name, contact details and experience. Changes appear here automatically.</p></div>
+      </article>
+      <p class="resume-print-note no-print">For a PDF, choose “Save as PDF” in your browser’s print dialog. Review the page breaks before sharing.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer"></footer>
+</body>
+</html>
